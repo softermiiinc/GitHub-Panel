@@ -1,0 +1,11 @@
+services:
+  app:
+    # Build and push your own image (see Dockerfile), then reference it here.
+    image: ghcr.io/<your-org>/gitpanel:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - /dev/shm/panel.env
+    volumes:
+      - /opt/panel-data:/data
+    restart: unless-stopped

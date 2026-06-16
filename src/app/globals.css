@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Brand: Midnight Sapphire */
+  --color-sapphire-50: #E8EDF4;
+  --color-sapphire-100: #C5D0E0;
+  --color-sapphire-200: #9EAFC8;
+  --color-sapphire-300: #7A90B0;
+  --color-sapphire-400: #4E6A8C;
+  --color-sapphire-500: #2E4A6E;
+  --color-sapphire-600: #243656;
+  --color-sapphire-700: #1F2F4A;
+  --color-sapphire-800: #1B2A4A;
+  --color-sapphire-900: #152240;
+  --color-sapphire-950: #0B1525;
+
+  /* Brand: Amber Accent */
+  --color-brand-50: #FAEEDA;
+  --color-brand-100: #F5DDB5;
+  --color-brand-200: #F0CC90;
+  --color-brand-300: #EBBB6B;
+  --color-brand-400: #F2AD3A;
+  --color-brand-500: #EF9F27;
+  --color-brand-600: #BA7517;
+  --color-brand-700: #8A5611;
+  --color-brand-800: #5A380B;
+  --color-brand-900: #412402;
+  --color-brand-950: #2A1701;
+
+  /* Warm Neutrals */
+  --color-warm-50: #F1EFE8;
+  --color-warm-100: #E6E4DC;
+  --color-warm-200: #D3D1C7;
+  --color-warm-300: #B5B3A9;
+  --color-warm-400: #96948A;
+  --color-warm-500: #7A786F;
+  --color-warm-600: #5F5E5A;
+  --color-warm-700: #474644;
+  --color-warm-800: #302F2E;
+  --color-warm-900: #1C1B1A;
+
+  /* Semantic: Status */
+  --color-success-50: #ECFDF5;
+  --color-success-100: #D1FAE5;
+  --color-success-200: #A7F3D0;
+  --color-success-300: #6EE7B7;
+  --color-success-400: #34D399;
+  --color-success-500: #10B981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065F46;
+  --color-success-900: #064E3B;
+  --color-success-950: #022C22;
+
+  --color-danger-50: #FEF2F2;
+  --color-danger-100: #FEE2E2;
+  --color-danger-200: #FECACA;
+  --color-danger-300: #FCA5A5;
+  --color-danger-500: #EF4444;
+  --color-danger-600: #DC2626;
+  --color-danger-700: #B91C1C;
+  --color-danger-800: #991B1B;
+  --color-danger-900: #7F1D1D;
+  --color-danger-950: #450A0A;
+
+  --color-caution-50: #FFFBEB;
+  --color-caution-100: #FEF3C7;
+  --color-caution-200: #FDE68A;
+  --color-caution-500: #F59E0B;
+  --color-caution-600: #D97706;
+  --color-caution-700: #B45309;
+  --color-caution-800: #92400E;
+  --color-caution-900: #78350F;
+  --color-caution-950: #451A03;
+
+  --color-info-50: #EFF6FF;
+  --color-info-100: #DBEAFE;
+  --color-info-200: #BFDBFE;
+  --color-info-300: #93C5FD;
+  --color-info-400: #60A5FA;
+  --color-info-500: #3B82F6;
+  --color-info-600: #2563EB;
+  --color-info-700: #1D4ED8;
+  --color-info-800: #1E40AF;
+  --color-info-900: #1E3A5F;
+  --color-info-950: #172554;
+
+  /* Semantic: Accent (tertiary — used for distinct third-metric emphasis) */
+  --color-accent-50: #FAF5FF;
+  --color-accent-100: #F3E8FF;
+  --color-accent-200: #E9D5FF;
+  --color-accent-300: #D8B4FE;
+  --color-accent-400: #C084FC;
+  --color-accent-500: #A855F7;
+  --color-accent-600: #9333EA;
+  --color-accent-700: #7E22CE;
+  --color-accent-800: #6B21A8;
+  --color-accent-900: #581C87;
+  --color-accent-950: #3B0764;
+
+  /* Semantic: Link */
+  --color-link: #2563EB;
+  --color-link-hover: #1D4ED8;
+
+  /* Micro-typography (rem for user-zoom accessibility) */
+  --font-size-2xs: 0.625rem;
+  --font-size-xs-tight: 0.6875rem;
+  --font-size-xs-snug: 0.75rem;
+  --font-size-sm-tight: 0.8125rem;
+}
+
+* {
+  font-family: var(--font-sans);
+}
+
+/* Tabular figures for data alignment in tables and numeric displays */
+td, th, [data-numeric], .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Round checkboxes + brand accent */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-warm-300);
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+.dark input[type="checkbox"] {
+  border-color: var(--color-sapphire-600);
+}
+input[type="checkbox"]:checked {
+  background: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+}
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 7px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+input[type="radio"] {
+  accent-color: var(--color-brand-500);
+}
+
+/* Smooth transitions on interactive & themed elements */
+a, button, input, select, textarea,
+[role="button"], [role="switch"], [tabindex],
+.transition-colors, .transition-all,
+label, th, td, tr, nav a,
+aside, header,
+[class*="badge"], [class*="card"],
+[class*="hover:"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Theme switching needs body-level transition */
+body {
+  transition-property: color, background-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-200);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-sapphire-700);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-400);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sapphire-600);
+}
+
+/* Selection color */
+::selection {
+  background: color-mix(in srgb, var(--color-brand-500) 19%, transparent);
+}
+
+/* Consistent focus rings */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-brand-500) 30%, transparent);
+}
+
+/* Page transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+main > * {
+  animation: fadeIn 0.2s ease-out;
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out;
+}
+.animate-fade-in-up-fast {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PanelUser {
+  id             String   @id @default(cuid())
+  githubUsername  String   @unique
+  email          String?
+  name           String?
+  role           String   @default("viewer")
+  active         Boolean  @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  auditLogs        AuditLog[]
+  approvalRequests PendingApproval[]
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  action      String
+  target      String
+  details     String?
+  status      String
+  panelUserId String
+  panelUser   PanelUser @relation(fields: [panelUserId], references: [id])
+  createdAt   DateTime  @default(now())
+}
+
+model PendingApproval {
+  id          String    @id @default(cuid())
+  action      String
+  target      String
+  details     String?
+  requestedBy String
+  requester   PanelUser @relation(fields: [requestedBy], references: [id])
+  status      String    @default("pending")
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model PanelSettings {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  action    String
+  target    String
+  message   String
+  status    String   // "sent" | "failed" | "skipped"
+  error     String?
+  createdAt DateTime @default(now())
+}
+
+model OrgSnapshot {
+  id        String   @id @default(cuid())
+  name      String
+  data      String   // JSON blob
+  createdBy String
+  createdAt DateTime @default(now())
+}
+
+model AccessReviewCycle {
+  id          String    @id @default(cuid())
+  name        String
+  status      String    @default("open") // "open" | "completed" | "cancelled"
+  createdBy   String
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  entries     AccessReviewEntry[]
+}
+
+model AccessReviewEntry {
+  id         String    @id @default(cuid())
+  cycleId    String
+  cycle      AccessReviewCycle @relation(fields: [cycleId], references: [id])
+  username   String
+  decision   String    @default("pending") // "pending" | "confirmed" | "revoked"
+  reviewedBy String?
+  reviewedAt DateTime?
+  notes      String?
+}

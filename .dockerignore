@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.gitignore
+.env*.local
+*.md
+.DS_Store
+docs
+.github
+prisma/dev.db
+prisma/dev.db-journal
+prisma/prisma
+coverage
+*.tsbuildinfo
+next-env.d.ts
+vitest.config.ts
+src/lib/__tests__
