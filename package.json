@@ -38,7 +38,7 @@
   },
   "homepage": "https://github.com/softermiiinc/GitHub-Panel#readme",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1016.0",
+    "@aws-sdk/client-s3": "^3.1075.0",
     "@octokit/rest": "^22.0.1",
     "@prisma/client": "^5.22.0",
     "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -48,14 +48,14 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "geist": "^1.7.0",
-    "lucide-react": "^1.6.0",
+    "lucide-react": "^1.21.0",
     "next": "^16.2.1",
     "next-auth": "^5.0.0-beta.30",
-    "node-cron": "^4.2.1",
+    "node-cron": "^4.5.0",
     "postcss": "^8.5.8",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "recharts": "^3.8.0",
+    "recharts": "^3.9.0",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.2"
   },
@@ -75,7 +75,7 @@
     "eslint-config-next": "^16.2.1",
     "prisma": "^5.22.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.57.2",
+    "typescript-eslint": "^8.62.0",
     "vitest": "^4.1.1"
   }
 }
